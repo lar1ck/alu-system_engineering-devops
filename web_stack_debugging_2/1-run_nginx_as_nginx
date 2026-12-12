@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
-# Configure Nginx to run as the nginx user and listen on port 8080
-
-service apache2 stop
+# Run Nginx as the nginx user, listening on port 8080
+pkill -x apache2
+sleep 2
+chmod -R a+rX /etc/nginx
 sed -i 's/\b80 default_server/8080 default_server/' /etc/nginx/sites-available/default
 touch /run/nginx.pid
 chown nginx /run/nginx.pid
 sudo -u nginx /usr/sbin/nginx
-
