@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+# Run Nginx as the nginx user, listening on port 8080
+pkill -x apache2
+chmod -R a+rX /etc/nginx
+sed -i 's/\b80 default_server/8080 default_server/' /etc/nginx/sites-available/default
+install -o nginx /dev/null /run/nginx.pid
+sudo -u nginx /usr/sbin/nginx
