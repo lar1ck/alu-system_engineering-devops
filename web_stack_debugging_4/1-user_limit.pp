@@ -2,4 +2,4 @@
 exec { 'change-os-configuration-for-holberton-user':
   command => "sed -i '/^holberton/s/nofile .*/nofile 4096/' /etc/security/limits.conf",
   path    => ['/bin', '/usr/bin'],
-     }
+}
